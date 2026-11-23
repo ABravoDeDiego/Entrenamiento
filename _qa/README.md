@@ -166,3 +166,11 @@ Solicitud aprobada: un checkbox «Omitir ejercicio» por tarjeta, con comentario
 - Actualización habitual: editar rutina → generar → comprobar → QA → publicar fuentes e index juntos. Documentación: [_src/README.md](../_src/README.md).
 - Generación determinista, modo `--check` para detectar HTML desactualizado y validación antes de escribir; datos inválidos no sobrescriben la versión válida.
 - QA: 30 PASS funcionales en Chromium y 6 pruebas del generador. Comparación anterior/nueva: siete pantallas y siete resúmenes idénticos, recuperación del estado persistido y captura visual equivalente. WebKit/Safari real no ejecutados.
+
+
+## V11 — Semana 23–27 noviembre de 2026
+
+- Actualización solo de datos y HTML generado; plantilla y generador sin cambios. Nueva clave `entreno_v11_semana_2026-11-23`, sin trasladar resultados de la semana anterior.
+- Consolidación con anteriores confirmados A 17/11, B 18/11, C/cinta 13/11. Pallof, reverse pec deck y bici siguen sin resultado confirmado; no se atribuyen ejecuciones a la semana anterior.
+- Objetivos y notas cotejados con la rutina enviada. Plancha lateral añade aprensión 0–10 mediante la configuración de campos existente. Mantiene cuatro tiempos por lado y criterio de detener por pérdida de control.
+- QA: 32 PASS en Chromium; batería existente adaptada a semana y objetivos; dos casos nuevos para aprensión/omisión e historial confirmado. Safari real/WebKit no disponibles.
