@@ -3,7 +3,7 @@
   "week": {
     "title": "Entrenamiento · Semana 23–27 noviembre 2026",
     "heading": "SEMANA 23 — 27 NOVIEMBRE 2026",
-    "subtitle": "V11 · fuerza funcional + resistencia · consolidación activa · 3 fuerza + 2 cardio",
+    "subtitle": "V11.1 · fuerza funcional + resistencia · consolidación activa · 3 fuerza + 2 cardio",
     "storageKey": "entreno_v11_semana_2026-11-23"
   },
   "rules": [
@@ -133,7 +133,7 @@
     {
       "id": "tue",
       "tab": "Mar · Cardio A",
-      "title": "MARTES 24 — CARDIO A + CORE",
+      "title": "MARTES 24 — CARDIO A · CINTA",
       "session": "CARDIO A + CORE",
       "type": "strength",
       "ex": [
@@ -141,12 +141,12 @@
           "BLOQUE 2 — CORE ANTIROTACIÓN",
           "Pallof press · Polea",
           "2 series · 10 reps/lado",
-          "Sin resultado confirmado disponible",
+          "Sin registro confirmado",
           "10 reps/lado / 10 reps/lado",
           "weight",
           2,
           "tue_pallof",
-          "Carga ligera. Pausa 1–2 s con brazos extendidos. Mantener el tronco estable. Priorizar control antes que carga."
+          "Carga ligera. Pausa 1–2 s con brazos extendidos. Mantener tronco estable."
         ]
       ],
       "cardio": {
@@ -154,13 +154,13 @@
         "name": "Cinta · Cardio A",
         "type": "treadmill",
         "previous": "13/11 — 15 min / 1,42 km. Velocidad media real: 5,68 km/h. Inclinación: 0 %. Esfuerzo: 4/10. Rodillas: 0.",
-        "target": "20 min · inclinación 0 % · esfuerzo 3–4/10",
+        "target": "Resistencia aeróbica · 35 minutos · esfuerzo central 4–5/10",
         "steps": [
-          "Min 0–5: 5,5 km/h · 0 %.",
-          "Min 5–15: 6 km/h · 0 %.",
-          "Min 15–20: 5,5 km/h · 0 %."
+          "Min 0–5: 5–5,5 km/h · 0–1 %.",
+          "Min 5–30: 5,3–5,5 km/h · 4–5 %.",
+          "Min 30–35: 5 km/h · 0 %."
         ],
-        "note": "No progresar velocidad e inclinación a la vez. Sin carrera.",
+        "note": "No aumentar velocidad e inclinación simultáneamente.",
         "section": "BLOQUE 1 — CINTA"
       },
       "cardioFirst": true
@@ -277,7 +277,7 @@
     {
       "id": "thu",
       "tab": "Jue · Cardio B",
-      "title": "JUEVES 26 — CARDIO B",
+      "title": "JUEVES 26 — CARDIO B · BICICLETA",
       "session": "CARDIO B",
       "type": "strength",
       "ex": [],
@@ -285,14 +285,24 @@
         "id": "thu_bike",
         "name": "Bicicleta estática · Cardio B",
         "type": "bike",
-        "previous": "Sin registro reciente disponible",
-        "target": "15–20 min",
+        "previous": "Sin registro reciente confirmado",
+        "target": "Capacidad cardiovascular · 35 minutos",
         "steps": [
-          "Primeros 5 min muy suaves.",
-          "Bloque central: esfuerzo 3–4/10.",
-          "Últimos 5 min suaves."
+          "Calentamiento: 7 min suaves · RPE 2–3/10.",
+          "Intervalos: 5 rondas de 2 min a RPE 6/10 + 2 min a RPE 3/10. Total: 20 min.",
+          "Vuelta a la calma: 8 min suaves · RPE 2–3/10."
         ],
-        "note": "No aumentar resistencia por obligación. Comprobar respuesta de ambas rodillas."
+        "note": "Sin esprints. Resistencia que permita pedalear de manera fluida y controlada. Si aparece fatiga excesiva, reducir intensidad de los intervalos. No forzar para completar el objetivo.",
+        "effortLabel": "Esfuerzo global",
+        "metrics": [
+          {
+            "key": "thu_bike_intervals",
+            "label": "Intervalos completados",
+            "unit": "/5",
+            "integer": true,
+            "max": 5
+          }
+        ]
       },
       "cardioFirst": true
     },
@@ -446,6 +456,12 @@
           "fri_pushup_shoulder_during",
           "Hombro durante"
         ]
+      ],
+      "thu_bike": [
+        [
+          "thu_bike_max_effort",
+          "Esfuerzo máximo"
+        ]
       ]
     },
     "texts": {
@@ -519,6 +535,12 @@
         [
           "fri_parallel_control",
           "Temblor / control"
+        ]
+      ],
+      "tue_tread": [
+        [
+          "tue_tread_fatigue",
+          "Fatiga de piernas"
         ]
       ]
     },

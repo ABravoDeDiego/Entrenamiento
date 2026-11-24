@@ -174,3 +174,12 @@ Solicitud aprobada: un checkbox «Omitir ejercicio» por tarjeta, con comentario
 - Consolidación con anteriores confirmados A 17/11, B 18/11, C/cinta 13/11. Pallof, reverse pec deck y bici siguen sin resultado confirmado; no se atribuyen ejecuciones a la semana anterior.
 - Objetivos y notas cotejados con la rutina enviada. Plancha lateral añade aprensión 0–10 mediante la configuración de campos existente. Mantiene cuatro tiempos por lado y criterio de detener por pérdida de control.
 - QA: 32 PASS en Chromium; batería existente adaptada a semana y objetivos; dos casos nuevos para aprensión/omisión e historial confirmado. Safari real/WebKit no disponibles.
+
+
+## V11.1 — Actualización exclusiva de cardio
+
+- Misma clave semanal V11; A/B/C de fuerza sin cambios, comprobadas contra los datos previos.
+- Cinta martes: 35 min, fases 5–5,5 km/h a 0–1 %, 5,3–5,5 a 4–5 % y 5 a 0 %; fatiga de piernas opcional. Pallof con instrucciones actualizadas.
+- Bici jueves: 7 min suaves + 5 × (2 min RPE 6 + 2 min RPE 3) + 8 min suaves. Intervalos completados entero 0–5, esfuerzo máximo y global separados. Esfuerzo global conserva la clave anterior; no se infiere el máximo.
+- Plantilla ampliada únicamente para los campos solicitados: métricas numéricas configurables y reutilización de escalas/textos de cardio; valida, omite, conserva y exporta igual que los ejercicios.
+- QA: 34 PASS Chromium y 6 pruebas del generador; sintaxis y revisión visual del bloque de intervalos. Safari real/WebKit no ejecutados.

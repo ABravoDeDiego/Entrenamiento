@@ -24,7 +24,7 @@ input[data-num]{font-size:17px;text-align:center}.skip{display:flex;align-items:
 </head>
 <body>
 <main>
-<div class="week"><h1>SEMANA 23 — 27 NOVIEMBRE 2026</h1><p>V11 · fuerza funcional + resistencia · consolidación activa · 3 fuerza + 2 cardio</p></div>
+<div class="week"><h1>SEMANA 23 — 27 NOVIEMBRE 2026</h1><p>V11.1 · fuerza funcional + resistencia · consolidación activa · 3 fuerza + 2 cardio</p></div>
 <div class="tabs" id="tabs"></div>
 <div class="card"><div class="meta">RIR habitual 2–3 · descanso entre rondas de superseries 90–120 s · series exigentes 2–3 min. Mancuernas: peso por mancuerna. Las aproximaciones no cuentan como series. En superseries: realizar los ejercicios consecutivamente y descansar al finalizar cada ronda. Si un ejercicio tiene más series que otro, completar las restantes individualmente.</div><div class="meta">No forzar molestias articulares. Sin carrera esta semana. Si aparece dolor, aprensión o pérdida de control, reducir exigencia o suspender. En cinta, no aumentar velocidad e inclinación simultáneamente. Registrar 0 en las series no realizadas.</div><div class="meta muted">Últimos registros confirmados: Fuerza A 17/11/2026; Fuerza B 18/11/2026; Fuerza C y cardio cinta 13/11/2026. Bicicleta: sin registro reciente disponible.</div></div><div id="days"></div>
 <div class="section" id="summaryTitle">RESUMEN PARA EL DIARIO</div>
@@ -39,7 +39,7 @@ const ROUTINE={
   "week": {
     "title": "Entrenamiento · Semana 23–27 noviembre 2026",
     "heading": "SEMANA 23 — 27 NOVIEMBRE 2026",
-    "subtitle": "V11 · fuerza funcional + resistencia · consolidación activa · 3 fuerza + 2 cardio",
+    "subtitle": "V11.1 · fuerza funcional + resistencia · consolidación activa · 3 fuerza + 2 cardio",
     "storageKey": "entreno_v11_semana_2026-11-23"
   },
   "rules": [
@@ -169,7 +169,7 @@ const ROUTINE={
     {
       "id": "tue",
       "tab": "Mar · Cardio A",
-      "title": "MARTES 24 — CARDIO A + CORE",
+      "title": "MARTES 24 — CARDIO A · CINTA",
       "session": "CARDIO A + CORE",
       "type": "strength",
       "ex": [
@@ -177,12 +177,12 @@ const ROUTINE={
           "BLOQUE 2 — CORE ANTIROTACIÓN",
           "Pallof press · Polea",
           "2 series · 10 reps/lado",
-          "Sin resultado confirmado disponible",
+          "Sin registro confirmado",
           "10 reps/lado / 10 reps/lado",
           "weight",
           2,
           "tue_pallof",
-          "Carga ligera. Pausa 1–2 s con brazos extendidos. Mantener el tronco estable. Priorizar control antes que carga."
+          "Carga ligera. Pausa 1–2 s con brazos extendidos. Mantener tronco estable."
         ]
       ],
       "cardio": {
@@ -190,13 +190,13 @@ const ROUTINE={
         "name": "Cinta · Cardio A",
         "type": "treadmill",
         "previous": "13/11 — 15 min / 1,42 km. Velocidad media real: 5,68 km/h. Inclinación: 0 %. Esfuerzo: 4/10. Rodillas: 0.",
-        "target": "20 min · inclinación 0 % · esfuerzo 3–4/10",
+        "target": "Resistencia aeróbica · 35 minutos · esfuerzo central 4–5/10",
         "steps": [
-          "Min 0–5: 5,5 km/h · 0 %.",
-          "Min 5–15: 6 km/h · 0 %.",
-          "Min 15–20: 5,5 km/h · 0 %."
+          "Min 0–5: 5–5,5 km/h · 0–1 %.",
+          "Min 5–30: 5,3–5,5 km/h · 4–5 %.",
+          "Min 30–35: 5 km/h · 0 %."
         ],
-        "note": "No progresar velocidad e inclinación a la vez. Sin carrera.",
+        "note": "No aumentar velocidad e inclinación simultáneamente.",
         "section": "BLOQUE 1 — CINTA"
       },
       "cardioFirst": true
@@ -313,7 +313,7 @@ const ROUTINE={
     {
       "id": "thu",
       "tab": "Jue · Cardio B",
-      "title": "JUEVES 26 — CARDIO B",
+      "title": "JUEVES 26 — CARDIO B · BICICLETA",
       "session": "CARDIO B",
       "type": "strength",
       "ex": [],
@@ -321,14 +321,24 @@ const ROUTINE={
         "id": "thu_bike",
         "name": "Bicicleta estática · Cardio B",
         "type": "bike",
-        "previous": "Sin registro reciente disponible",
-        "target": "15–20 min",
+        "previous": "Sin registro reciente confirmado",
+        "target": "Capacidad cardiovascular · 35 minutos",
         "steps": [
-          "Primeros 5 min muy suaves.",
-          "Bloque central: esfuerzo 3–4/10.",
-          "Últimos 5 min suaves."
+          "Calentamiento: 7 min suaves · RPE 2–3/10.",
+          "Intervalos: 5 rondas de 2 min a RPE 6/10 + 2 min a RPE 3/10. Total: 20 min.",
+          "Vuelta a la calma: 8 min suaves · RPE 2–3/10."
         ],
-        "note": "No aumentar resistencia por obligación. Comprobar respuesta de ambas rodillas."
+        "note": "Sin esprints. Resistencia que permita pedalear de manera fluida y controlada. Si aparece fatiga excesiva, reducir intensidad de los intervalos. No forzar para completar el objetivo.",
+        "effortLabel": "Esfuerzo global",
+        "metrics": [
+          {
+            "key": "thu_bike_intervals",
+            "label": "Intervalos completados",
+            "unit": "/5",
+            "integer": true,
+            "max": 5
+          }
+        ]
       },
       "cardioFirst": true
     },
@@ -482,6 +492,12 @@ const ROUTINE={
           "fri_pushup_shoulder_during",
           "Hombro durante"
         ]
+      ],
+      "thu_bike": [
+        [
+          "thu_bike_max_effort",
+          "Esfuerzo máximo"
+        ]
       ]
     },
     "texts": {
@@ -555,6 +571,12 @@ const ROUTINE={
         [
           "fri_parallel_control",
           "Temblor / control"
+        ]
+      ],
+      "tue_tread": [
+        [
+          "tue_tread_fatigue",
+          "Fatiga de piernas"
         ]
       ]
     },
@@ -688,15 +710,19 @@ function strengthDay(d){
 }
 
 function cardioBlock(c){
- const k=c.id;return `<div class="section">${c.section||c.name.toUpperCase()}</div><div class="card exercise" data-ex="${k}" data-type="${c.type}" data-sets="0"><h3>${c.name}<span class="complete"></span></h3>${exerciseOmit(k)}${c.previous?`<div class="meta muted"><b>Anterior:</b> ${c.previous}</div>`:""}<div class="target">🎯 ${c.target}</div><ol class="steps">${c.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="note">${c.note}</div>${metric(k+"_time","Tiempo del bloque","min")}${metric(k+"_distance","Distancia del bloque","km")}${c.type==="treadmill"?metric(k+"_programmed","Velocidad seleccionada","km/h"):""}<div class="label">${c.type==="treadmill"?"Velocidad media real calculada":"Velocidad media calculada"}</div><output data-speed="${k}">—</output>${c.type==="treadmill"?metric(k+"_incline","Inclinación","%"):`<div class="label">Resistencia</div>${input(k+"_resistance","text")}`}<div class="label">Esfuerzo /10</div>${scale(k+"_effort")}<div class="label">Rodilla durante /10</div>${scale(k+"_knee_during")}<div class="label">Rodilla después /10</div>${scale(k+"_knee_after")}<div class="label">Comentarios (opcional)</div>${comment(k+"_c")}</div>`;
+ const k=c.id;return `<div class="section">${c.section||c.name.toUpperCase()}</div><div class="card exercise" data-ex="${k}" data-type="${c.type}" data-sets="0"><h3>${c.name}<span class="complete"></span></h3>${exerciseOmit(k)}${c.previous?`<div class="meta muted"><b>Anterior:</b> ${c.previous}</div>`:""}<div class="target">🎯 ${c.target}</div><ol class="steps">${c.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="note">${c.note}</div>${metric(k+"_time","Tiempo del bloque","min")}${metric(k+"_distance","Distancia del bloque","km")}${c.type==="treadmill"?metric(k+"_programmed","Velocidad seleccionada","km/h"):""}<div class="label">${c.type==="treadmill"?"Velocidad media real calculada":"Velocidad media calculada"}</div><output data-speed="${k}">—</output>${c.type==="treadmill"?metric(k+"_incline","Inclinación","%"):`<div class="label">Resistencia</div>${input(k+"_resistance","text")}`}${(c.metrics||[]).map(m=>metric(m.key,m.label,m.unit)).join("")}${exerciseScales(k).map(([key,label])=>`<div class="label">${label} /10</div>${scale(key)}`).join("")}<div class="label">${c.effortLabel||"Esfuerzo"} /10</div>${scale(k+"_effort")}<div class="label">Rodilla durante /10</div>${scale(k+"_knee_during")}<div class="label">Rodilla después /10</div>${scale(k+"_knee_after")}${extraTexts(k)}<div class="label">Comentarios (opcional)</div>${comment(k+"_c")}</div>`;
 }
 function cardioMissing(k,type){
  const fields=[["time","tiempo del bloque"],["distance","distancia del bloque"],["effort","esfuerzo"],["knee_during","rodilla durante"],["knee_after","rodilla después"],...(type==="treadmill"?[["programmed","velocidad programada"],["incline","inclinación"]]:[["resistance","resistencia"]])];
- return fields.filter(([suffix])=>!String(val(k+"_"+suffix)).trim()).map(([,label])=>label);
+ const missing=fields.filter(([suffix])=>!String(val(k+"_"+suffix)).trim()).map(([,label])=>label);
+ exerciseScales(k).forEach(([key,label])=>{if(val(key)==="")missing.push(label.toLowerCase())});
+ const c=DAYS.find(d=>d.cardio?.id===k)?.cardio;
+ for(const m of c?.metrics||[]){const v=val(m.key),n=num(v);if(v==="")missing.push(m.label);else if(!Number.isFinite(n)||n<0||(m.integer&&!Number.isInteger(n))||(m.max!==undefined&&n>m.max))missing.push(m.label+": valor inválido")}
+ return missing;
 }
 function summaryCardioBlock(c){
  const k=c.id;if(exerciseSkipped(k))return `\n${c.name.toUpperCase()}: Omitido\n`+(val(k+"_c")?`Comentarios: ${val(k+"_c")}\n`:"");
- return `\n${c.name.toUpperCase()}\nTiempo del bloque: ${fmtNum(val(k+"_time"))} min\nDistancia: ${fmtNum(val(k+"_distance"))} km\n`+(c.type==="treadmill"?`Velocidad seleccionada: ${fmtNum(val(k+"_programmed"))} km/h\nVelocidad media real calculada: ${speed(k)} km/h\nInclinación: ${fmtNum(val(k+"_incline"))} %\n`:`Velocidad media calculada: ${speed(k)} km/h\nResistencia: ${val(k+"_resistance")}\n`)+`Esfuerzo: ${val(k+"_effort")}/10\nRodilla durante: ${val(k+"_knee_during")}/10\nRodilla después: ${val(k+"_knee_after")}/10\nComentarios: ${val(k+"_c")||"—"}\n`;
+ return `\n${c.name.toUpperCase()}\nTiempo del bloque: ${fmtNum(val(k+"_time"))} min\nDistancia: ${fmtNum(val(k+"_distance"))} km\n`+(c.type==="treadmill"?`Velocidad seleccionada: ${fmtNum(val(k+"_programmed"))} km/h\nVelocidad media real calculada: ${speed(k)} km/h\nInclinación: ${fmtNum(val(k+"_incline"))} %\n`:`Velocidad media calculada: ${speed(k)} km/h\nResistencia: ${val(k+"_resistance")}\n`)+(c.metrics||[]).map(m=>`${m.label}: ${val(m.key)} ${m.unit}\n`).join("")+exerciseScales(k).map(([key,label])=>`${label}: ${val(key)}/10\n`).join("")+`${c.effortLabel||"Esfuerzo"}: ${val(k+"_effort")}/10\nRodilla durante: ${val(k+"_knee_during")}/10\nRodilla después: ${val(k+"_knee_after")}/10\n`+exerciseTexts(k).map(([key,label])=>`${label}: ${val(key)||"—"}\n`).join("")+`Comentarios: ${val(k+"_c")||"—"}\n`;
 }
 
 const WEEKLY_SESSIONS=ROUTINE.weekly.sessions;
