@@ -183,3 +183,15 @@ Solicitud aprobada: un checkbox «Omitir ejercicio» por tarjeta, con comentario
 - Bici jueves: 7 min suaves + 5 × (2 min RPE 6 + 2 min RPE 3) + 8 min suaves. Intervalos completados entero 0–5, esfuerzo máximo y global separados. Esfuerzo global conserva la clave anterior; no se infiere el máximo.
 - Plantilla ampliada únicamente para los campos solicitados: métricas numéricas configurables y reutilización de escalas/textos de cardio; valida, omite, conserva y exporta igual que los ejercicios.
 - QA: 34 PASS Chromium y 6 pruebas del generador; sintaxis y revisión visual del bloque de intervalos. Safari real/WebKit no ejecutados.
+
+
+
+## V12 — Semana 30 noviembre–4 diciembre de 2026
+
+- Nueva clave `entreno_v12_semana_2026-11-30`, resultados y fechas vacíos; historial anterior conservado. Programación cotejada con rutina suministrada.
+- Cinta cinco fases de 35 min, velocidad/inclinación predominantes y máximas separadas, minutos al 8 % y esfuerzos global/máximo.
+- Pallof con banda: nuevo tipo band sin peso en kg, dos series por lado, color/grosor/anclaje/tensión. Campos de control y hombro conservados.
+- B registra fatiga tras cardio y de gemelos. Prensa limitada a 50 kg; cuatro tiempos independientes en plancha. Bici añade cadencia opcional y fatiga, mantiene cinco intervalos.
+- C conserva objetivos y últimos registros del 13/11; notas de sesiones no realizadas y referencias de pruebas aisladas. Sin incorporar aperturas inversas con mancuernas ni Wall Side Plank. Cierre semanal actualizado.
+- Plantilla: etiquetas cardio configurables, notas/pre-registros por sesión y tipo band. Generador actualizado para admitir band.
+- QA: 36 PASS Chromium y 6 pruebas del generador; revisión visual de Pallof con banda. WebKit/Safari real no ejecutados.

@@ -91,9 +91,9 @@ function renderExercise(e){
  for(let i=1;i<=sets;i++){
   if(type==="side"){for(const [side,label] of [["right","derecha"],["left","izquierda"]])rows+=`<div class="label">S${i} ${side==="right"?"derecha":label}</div>${input(id+"_t"+i+"_"+side,"number","s")}`;continue}
   const label="S"+i+(optionalSet(id,i)?"*":"");
-  rows+=`<div class="row"><div class="sl">${label}</div>`+(type==="weight"?input(id+"_w"+i,"number","kg")+input(id+"_r"+i,"number",id==="tue_pallof"?"reps/lado":"reps"):["body","control"].includes(type)?`<div class="muted">${type==="control"?"Suave":"Peso corporal"}</div>`+input(id+"_r"+i,"number",id==="tue_pallof"?"reps/lado":"reps"):`<div style="grid-column:2/4">${input(id+"_t"+i,"number","s")}${id==="wed_side"?"<span class=muted>por lado</span>":""}</div>`)+`</div>`;
+  rows+=`<div class="row"><div class="sl">${label}</div>`+(type==="weight"?input(id+"_w"+i,"number","kg")+input(id+"_r"+i,"number",id==="tue_pallof"?"reps/lado":"reps"):["body","control","band"].includes(type)?`<div class="muted">${type==="control"?"Suave":type==="band"?"Banda":"Peso corporal"}</div>`+input(id+"_r"+i,"number",id==="tue_pallof"?"reps/lado":"reps"):`<div style="grid-column:2/4">${input(id+"_t"+i,"number","s")}${id==="wed_side"?"<span class=muted>por lado</span>":""}</div>`)+`</div>`;
  }
- return `<div class="card exercise" data-ex="${id}" data-type="${type}" data-sets="${sets}"><h3>${n}<span class="complete"></span></h3>${exerciseOmit(id)}<div class="meta">🎯 <b>Rango:</b> ${r}</div><div class="meta muted"><b>Anterior:</b> ${p}</div><div class="target">➡️ Objetivo sesión: ${t}</div>${note?`<div class="note">${note}</div>`:""}<div class="head"><div>Serie</div><div>${["time","side"].includes(type)?"Tiempo":"Peso"}</div><div>${["time","side"].includes(type)?"":"Reps"}</div></div>${OPTIONAL_SETS[id]?`<div class="meta muted">* ${OPTIONAL_SETS[id].map(i=>"S"+i).join(", ")} condicional: dejar sus dos campos vacíos indica serie omitida. Si la empiezas, registra lo realizado.</div>`:""}${rows}${type==="control"?"":rir(id)}${exerciseScales(id).map(([key,label])=>`<div class="label">${label} /10</div>${scale(key)}`).join("")}${extraTexts(id)}<div class="label">Comentarios (opcional)</div>${comment(id+"_c")}</div>`;
+ return `<div class="card exercise" data-ex="${id}" data-type="${type}" data-sets="${sets}"><h3>${n}<span class="complete"></span></h3>${exerciseOmit(id)}<div class="meta">🎯 <b>Rango:</b> ${r}</div><div class="meta muted"><b>Anterior:</b> ${p}</div><div class="target">➡️ Objetivo sesión: ${t}</div>${note?`<div class="note">${note}</div>`:""}<div class="head"><div>Serie</div><div>${["time","side"].includes(type)?"Tiempo":type==="band"?"Banda":"Peso"}</div><div>${["time","side"].includes(type)?"":"Reps"}</div></div>${OPTIONAL_SETS[id]?`<div class="meta muted">* ${OPTIONAL_SETS[id].map(i=>"S"+i).join(", ")} condicional: dejar sus dos campos vacíos indica serie omitida. Si la empiezas, registra lo realizado.</div>`:""}${rows}${type==="control"?"":rir(id)}${exerciseScales(id).map(([key,label])=>`<div class="label">${label} /10</div>${scale(key)}`).join("")}${extraTexts(id)}<div class="label">Comentarios (opcional)</div>${comment(id+"_c")}</div>`;
 }
 
 function closing(day){
@@ -102,16 +102,17 @@ function closing(day){
 }
 
 function strengthDay(d){
- let out=dayStart(d);
+ let out=dayStart(d)+(d.notice?`<div class="card note">${d.notice}</div>`:"");
  if(d.warm)out+=`<div class="section">CALENTAMIENTO</div><div class="card">${d.warm}${d.id==="wed"?`<div class="label">Rodilla derecha antes /10</div>${scale("wed_pre_knee_right")}<div class="label">Rodilla izquierda antes /10</div>${scale("wed_pre_knee_left")}`:""}</div>`;
+ out+=(d.preTexts||[]).map(([k,l])=>`<div class="card"><div class="label">${l}</div>${comment(k)}</div>`).join("");
  if(d.cardioFirst)out+=cardioBlock(d.cardio);
  let group="";d.ex.forEach(e=>{if(e[0]!==group){group=e[0];out+=`<div class="section">${group}</div>`}out+=renderExercise(e)});
  if(d.cardio&&!d.cardioFirst)out+=cardioBlock(d.cardio);
- return out+closing(d.id)+`</div>`;
+ return out+(d.note?`<div class="card note">${d.note}</div>`:"")+closing(d.id)+`</div>`;
 }
 
 function cardioBlock(c){
- const k=c.id;return `<div class="section">${c.section||c.name.toUpperCase()}</div><div class="card exercise" data-ex="${k}" data-type="${c.type}" data-sets="0"><h3>${c.name}<span class="complete"></span></h3>${exerciseOmit(k)}${c.previous?`<div class="meta muted"><b>Anterior:</b> ${c.previous}</div>`:""}<div class="target">🎯 ${c.target}</div><ol class="steps">${c.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="note">${c.note}</div>${metric(k+"_time","Tiempo del bloque","min")}${metric(k+"_distance","Distancia del bloque","km")}${c.type==="treadmill"?metric(k+"_programmed","Velocidad seleccionada","km/h"):""}<div class="label">${c.type==="treadmill"?"Velocidad media real calculada":"Velocidad media calculada"}</div><output data-speed="${k}">—</output>${c.type==="treadmill"?metric(k+"_incline","Inclinación","%"):`<div class="label">Resistencia</div>${input(k+"_resistance","text")}`}${(c.metrics||[]).map(m=>metric(m.key,m.label,m.unit)).join("")}${exerciseScales(k).map(([key,label])=>`<div class="label">${label} /10</div>${scale(key)}`).join("")}<div class="label">${c.effortLabel||"Esfuerzo"} /10</div>${scale(k+"_effort")}<div class="label">Rodilla durante /10</div>${scale(k+"_knee_during")}<div class="label">Rodilla después /10</div>${scale(k+"_knee_after")}${extraTexts(k)}<div class="label">Comentarios (opcional)</div>${comment(k+"_c")}</div>`;
+ const k=c.id;return `<div class="section">${c.section||c.name.toUpperCase()}</div><div class="card exercise" data-ex="${k}" data-type="${c.type}" data-sets="0"><h3>${c.name}<span class="complete"></span></h3>${exerciseOmit(k)}${c.previous?`<div class="meta muted"><b>Anterior:</b> ${c.previous}</div>`:""}<div class="target">🎯 ${c.target}</div><ol class="steps">${c.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="note">${c.note}</div>${metric(k+"_time","Tiempo del bloque","min")}${metric(k+"_distance","Distancia del bloque","km")}${c.type==="treadmill"?metric(k+"_programmed",c.programmedLabel||"Velocidad seleccionada","km/h"):""}<div class="label">${c.type==="treadmill"?"Velocidad media real calculada":"Velocidad media calculada"}</div><output data-speed="${k}">—</output>${c.type==="treadmill"?metric(k+"_incline",c.inclineLabel||"Inclinación","%"):`<div class="label">Resistencia</div>${input(k+"_resistance","text")}`}${(c.metrics||[]).map(m=>metric(m.key,m.label,m.unit)).join("")}${exerciseScales(k).map(([key,label])=>`<div class="label">${label} /10</div>${scale(key)}`).join("")}<div class="label">${c.effortLabel||"Esfuerzo"} /10</div>${scale(k+"_effort")}<div class="label">Rodilla durante /10</div>${scale(k+"_knee_during")}<div class="label">Rodilla después /10</div>${scale(k+"_knee_after")}${extraTexts(k)}<div class="label">Comentarios (opcional)</div>${comment(k+"_c")}</div>`;
 }
 function cardioMissing(k,type){
  const fields=[["time","tiempo del bloque"],["distance","distancia del bloque"],["effort","esfuerzo"],["knee_during","rodilla durante"],["knee_after","rodilla después"],...(type==="treadmill"?[["programmed","velocidad programada"],["incline","inclinación"]]:[["resistance","resistencia"]])];
@@ -123,7 +124,7 @@ function cardioMissing(k,type){
 }
 function summaryCardioBlock(c){
  const k=c.id;if(exerciseSkipped(k))return `\n${c.name.toUpperCase()}: Omitido\n`+(val(k+"_c")?`Comentarios: ${val(k+"_c")}\n`:"");
- return `\n${c.name.toUpperCase()}\nTiempo del bloque: ${fmtNum(val(k+"_time"))} min\nDistancia: ${fmtNum(val(k+"_distance"))} km\n`+(c.type==="treadmill"?`Velocidad seleccionada: ${fmtNum(val(k+"_programmed"))} km/h\nVelocidad media real calculada: ${speed(k)} km/h\nInclinación: ${fmtNum(val(k+"_incline"))} %\n`:`Velocidad media calculada: ${speed(k)} km/h\nResistencia: ${val(k+"_resistance")}\n`)+(c.metrics||[]).map(m=>`${m.label}: ${val(m.key)} ${m.unit}\n`).join("")+exerciseScales(k).map(([key,label])=>`${label}: ${val(key)}/10\n`).join("")+`${c.effortLabel||"Esfuerzo"}: ${val(k+"_effort")}/10\nRodilla durante: ${val(k+"_knee_during")}/10\nRodilla después: ${val(k+"_knee_after")}/10\n`+exerciseTexts(k).map(([key,label])=>`${label}: ${val(key)||"—"}\n`).join("")+`Comentarios: ${val(k+"_c")||"—"}\n`;
+ return `\n${c.name.toUpperCase()}\nTiempo del bloque: ${fmtNum(val(k+"_time"))} min\nDistancia: ${fmtNum(val(k+"_distance"))} km\n`+(c.type==="treadmill"?`${c.programmedLabel||"Velocidad seleccionada"}: ${fmtNum(val(k+"_programmed"))} km/h\nVelocidad media real calculada: ${speed(k)} km/h\n${c.inclineLabel||"Inclinación"}: ${fmtNum(val(k+"_incline"))} %\n`:`Velocidad media calculada: ${speed(k)} km/h\nResistencia: ${val(k+"_resistance")}\n`)+(c.metrics||[]).map(m=>`${m.label}: ${val(m.key)} ${m.unit}\n`).join("")+exerciseScales(k).map(([key,label])=>`${label}: ${val(key)}/10\n`).join("")+`${c.effortLabel||"Esfuerzo"}: ${val(k+"_effort")}/10\nRodilla durante: ${val(k+"_knee_during")}/10\nRodilla después: ${val(k+"_knee_after")}/10\n`+exerciseTexts(k).map(([key,label])=>`${label}: ${val(key)||"—"}\n`).join("")+`Comentarios: ${val(k+"_c")||"—"}\n`;
 }
 
 const WEEKLY_SESSIONS=ROUTINE.weekly.sessions;
@@ -172,7 +173,7 @@ function exMissing(card){
  for(let i=1;i<=sets;i++){
   if(optionalSet(id,i)&&emptySet(id,type,i))continue;
   if(type==="weight"&&val(id+"_w"+i)==="")m.push(`S${i} peso`);
-  if(["weight","body","control"].includes(type)&&val(id+"_r"+i)==="")m.push(`S${i} reps`);
+  if(["weight","body","control","band"].includes(type)&&val(id+"_r"+i)==="")m.push(`S${i} reps`);
   if(type==="time"&&val(id+"_t"+i)==="")m.push(`S${i} tiempo`);
  }
  // Cero explícito permite registrar un ejercicio no realizado sin inventar RIR.
@@ -219,7 +220,8 @@ function executionDate(id){
 }
 function summaryHeader(d){return `${WEEK}\n${d.session||d.title}\nRealizada: ${executionDate(d.id)}\n`;}
 function summaryStrength(d){
- let s=summaryHeader(d);
+ let s=summaryHeader(d)+(d.notice?"\n"+d.notice+"\n":"");
+ s+=(d.preTexts||[]).map(([k,l])=>l+": "+(val(k)||"—")+"\n").join("");
  if(d.warm)s+="\nCALENTAMIENTO\n"+d.warm.replace(/<[^>]*>/g," ").trim()+"\n";
  if(d.id==="wed")s+=`Rodilla derecha antes: ${val("wed_pre_knee_right")}/10\nRodilla izquierda antes: ${val("wed_pre_knee_left")}/10\n`;
  if(d.cardioFirst)s+=summaryCardioBlock(d.cardio);
@@ -228,11 +230,11 @@ function summaryStrength(d){
   if(type==="parallel")s+=`\n- ${n}: ${val(id+"_fam_time")} s · pies apoyados, carga mínima\n  Sin bajadas, fondos ni apoyo libre.\n  Molestias hombro: ${val(id+"_shoulder")}/10\n  Aprensión: ${val(id+"_apprehension")}/10\n`;
   else{const a=[];for(let i=1;i<=sets;i++){
    if(type==="side")a.push(`S${i} derecha: ${val(id+"_t"+i+"_right")} s · izquierda: ${val(id+"_t"+i+"_left")} s`);
-   else a.push(type==="weight"?`S${i}: ${fmtNum(val(id+"_w"+i))} kg × ${val(id+"_r"+i)} ${id==="tue_pallof"?"reps/lado":"reps"}`:["body","control"].includes(type)?`S${i}: ${val(id+"_r"+i)} reps`:`S${i}: ${val(id+"_t"+i)} s`);
+   else a.push(type==="weight"?`S${i}: ${fmtNum(val(id+"_w"+i))} kg × ${val(id+"_r"+i)} ${id==="tue_pallof"?"reps/lado":"reps"}`:["body","control","band"].includes(type)?`S${i}: ${val(id+"_r"+i)} ${id==="tue_pallof"?"reps/lado":"reps"}`:`S${i}: ${val(id+"_t"+i)} s`);
   }s+=`\n- ${n}: ${a.join(" / ")}\n`;if(type!=="control")s+=`  RIR: ${val(id+"_rir")===""?"No realizado":val(id+"_rir")}\n`;exerciseScales(id).forEach(([k,l])=>s+=`  ${l}: ${val(k)}/10\n`)}
   exerciseTexts(id).forEach(([k,l])=>{if(val(k))s+=`  ${l}: ${val(k)}\n`});if(val(id+"_c"))s+=`  Comentarios: ${val(id+"_c")}\n`;
  }
- if(d.cardio&&!d.cardioFirst)s+=summaryCardioBlock(d.cardio);return s+closingSummary(d.id);
+ if(d.cardio&&!d.cardioFirst)s+=summaryCardioBlock(d.cardio);return s+(d.note?"\nNOTA: "+d.note+"\n":"")+closingSummary(d.id);
 }
 
 function summarySleep(){
@@ -267,3 +269,4 @@ $("#reset").onclick=()=>{if(confirm(ROUTINE.resetMessage)){localStorage.removeIt
 render();
 </script>
 </body></html>
+

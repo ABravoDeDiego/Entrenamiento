@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "week": {
-    "title": "Entrenamiento · Semana 23–27 noviembre 2026",
-    "heading": "SEMANA 23 — 27 NOVIEMBRE 2026",
-    "subtitle": "V11.1 · fuerza funcional + resistencia · consolidación activa · 3 fuerza + 2 cardio",
-    "storageKey": "entreno_v11_semana_2026-11-23"
+    "title": "Entrenamiento · Semana 30 noviembre–4 diciembre 2026",
+    "heading": "SEMANA 30 NOVIEMBRE — 4 DICIEMBRE 2026",
+    "subtitle": "V12 · fuerza funcional + resistencia · consolidación de cargas y cardio · 3 fuerza + 2 cardio",
+    "storageKey": "entreno_v12_semana_2026-11-30"
   },
   "rules": [
     {
@@ -12,11 +12,11 @@
       "muted": false
     },
     {
-      "text": "No forzar molestias articulares. Sin carrera esta semana. Si aparece dolor, aprensión o pérdida de control, reducir exigencia o suspender. En cinta, no aumentar velocidad e inclinación simultáneamente. Registrar 0 en las series no realizadas.",
+      "text": "No forzar molestias articulares. Priorizar estabilidad de hombros y rodillas. No aumentar cargas por una única sesión buena. No hay carrera esta semana. Registrar 0 si no se realiza una serie.",
       "muted": false
     },
     {
-      "text": "Últimos registros confirmados: Fuerza A 17/11/2026; Fuerza B 18/11/2026; Fuerza C y cardio cinta 13/11/2026. Bicicleta: sin registro reciente disponible.",
+      "text": "Consolidación de cargas y cardio. Última Fuerza C registrada: 13/11; no realizada el 20/11 ni el 27/11. Bicicleta no realizada el 26/11, sin registro reciente confirmado.",
       "muted": true
     }
   ],
@@ -24,7 +24,7 @@
     {
       "id": "mon",
       "tab": "Lun · A",
-      "title": "LUNES 23 — FUERZA A · GIMNASIO",
+      "title": "LUNES 30 — FUERZA A · GIMNASIO",
       "session": "FUERZA A",
       "type": "strength",
       "warm": "<ol class=\"steps\"><li>5–7 min cinta suave + movilidad escapular.</li><li>Aproximaciones progresivas de press.</li></ol>",
@@ -33,8 +33,8 @@
           "ACTIVACIÓN ESCAPULAR",
           "Empujes escapulares en pared",
           "2 × 10 suaves",
-          "17/11: S1 10 / S2 10 reps · molestias 0/10",
-          "10 / 10 reps. Movimiento lento y controlado.",
+          "23/11: 10 / 10 reps · molestias 0/10 · sin temblor",
+          "10 / 10 reps",
           "control",
           2,
           "mon_scap",
@@ -44,8 +44,8 @@
           "SUPERSERIE 1 — PECHO + ESPALDA",
           "1A. Press pecho · Máquina",
           "3 series",
-          "17/11: 20 kg × 12 / 30 kg × 9 / 25 kg × 9 · RIR 3",
-          "20 kg × 12 / 30 kg × 9–10 / 25 kg × 10–12",
+          "23/11: 20 kg × 12 / 30 kg × 10 / 25 kg × 10 · RIR 2",
+          "20 kg × 12 / 30 kg × 10–12 / 25 kg × 10–12",
           "weight",
           3,
           "mon_chest",
@@ -55,8 +55,8 @@
           "SUPERSERIE 1 — PECHO + ESPALDA",
           "1B. Pull-over · Polea",
           "3 series",
-          "17/11: 15 kg × 12 / 20 kg × 10 / 17,5 kg × 10 · RIR 3",
-          "15 kg × 12 / 20 kg × 10–12 / 17,5 kg × 10–12",
+          "23/11: 15 kg × 12 / 20 kg × 12 / 17,5 kg × 12 · RIR 3",
+          "15 kg × 12 / 20 kg × 12 / 17,5 kg × 12",
           "weight",
           3,
           "mon_pull",
@@ -66,8 +66,8 @@
           "SUPERSERIE 2 — BRAZOS",
           "2A. Curl bíceps · Mancuernas",
           "3 series",
-          "17/11: 8 kg × 12 / 10 kg × 10 / 10 kg × 10 · RIR 3",
-          "8 kg × 12 / 10 kg × 10–12 / 10 kg × 10–12",
+          "23/11: 8 kg × 12 / 10 kg × 12 / 10 kg × 10 · RIR 2",
+          "8 kg × 12 / 10 kg × 12 / 10 kg × 10–12",
           "weight",
           3,
           "mon_bic",
@@ -77,7 +77,7 @@
           "SUPERSERIE 2 — BRAZOS",
           "2B. Tríceps · Polea",
           "3 series",
-          "17/11: 12,5 kg × 12 / 15 kg × 12 / 12,5 kg × 12 · RIR 2",
+          "23/11: 12,5 kg × 12 / 15 kg × 12 / 12,5 kg × 12 · RIR 2",
           "12,5 kg × 12 / 15 kg × 12 / 12,5 kg × 12",
           "weight",
           3,
@@ -88,8 +88,8 @@
           "SUPERSERIE 3 — HOMBROS",
           "3A. Elevaciones laterales · Mancuernas",
           "3 series",
-          "17/11: 6 kg × 12 / 7,5 kg × 10 / 7,5 kg × 10 · RIR 2",
-          "6 kg × 12 / 7,5 kg × 10–12 / 7,5 kg × 10–12",
+          "23/11: 6 kg × 12 / 7,5 kg × 11 / 7,5 kg × 11 · RIR 2",
+          "6 kg × 12 / 7,5 kg × 11–12 / 7,5 kg × 11–12",
           "weight",
           3,
           "mon_lat",
@@ -99,7 +99,7 @@
           "SUPERSERIE 3 — HOMBROS",
           "3B. Rotación externa · Mancuernas",
           "3 series",
-          "17/11: 2,5 kg × 12 / 3 kg × 12 / 3 kg × 11 · RIR 3",
+          "23/11: 2,5 kg × 12 / 3 kg × 12 / 3 kg × 12 · RIR 2",
           "2,5 kg × 12 / 3 kg × 12 / 3 kg × 12",
           "weight",
           3,
@@ -110,7 +110,7 @@
           "BLOQUE 4 — CORE",
           "4A. Plancha frontal",
           "2 series",
-          "17/11: 65 / 75 s · RIR 3",
+          "23/11: 65 / 75 s · RIR 3",
           "65 / 75 s",
           "time",
           2,
@@ -121,54 +121,78 @@
           "BLOQUE 4 — CORE",
           "4B. Crunch inclinado",
           "2 series",
-          "17/11: 10 kg × 12 / 10 kg × 12 · RIR 3",
-          "10 kg × 12–14 / 10 kg × 12–14",
+          "23/11: 10 kg × 12 / 10 kg × 13 · RIR 3",
+          "10 kg × 13 / 10 kg × 13–14",
           "weight",
           2,
           "mon_crunch",
           ""
         ]
-      ]
+      ],
+      "note": "Las aperturas inversas con mancuernas del 23/11 fueron una prueba aislada. No forman parte de esta sesión."
     },
     {
       "id": "tue",
       "tab": "Mar · Cardio A",
-      "title": "MARTES 24 — CARDIO A · CINTA",
+      "title": "MARTES 1 — CARDIO A · CINTA + CORE",
       "session": "CARDIO A + CORE",
       "type": "strength",
       "ex": [
         [
           "BLOQUE 2 — CORE ANTIROTACIÓN",
-          "Pallof press · Polea",
+          "Pallof press · Banda elástica",
           "2 series · 10 reps/lado",
-          "Sin registro confirmado",
-          "10 reps/lado / 10 reps/lado",
-          "weight",
+          "24/11: banda negra fina · 10 reps/lado / 10 reps/lado · RIR 3 · control muy bueno · hombro 0/10",
+          "Mantener banda negra fina. 10 reps/lado / 10 reps/lado",
+          "band",
           2,
           "tue_pallof",
-          "Carga ligera. Pausa 1–2 s con brazos extendidos. Mantener tronco estable."
+          "Pausa 1–2 s con brazos extendidos. Mantener misma distancia y tensión aproximada respecto al anclaje."
         ]
       ],
       "cardio": {
         "id": "tue_tread",
         "name": "Cinta · Cardio A",
         "type": "treadmill",
-        "previous": "13/11 — 15 min / 1,42 km. Velocidad media real: 5,68 km/h. Inclinación: 0 %. Esfuerzo: 4/10. Rodillas: 0.",
-        "target": "Resistencia aeróbica · 35 minutos · esfuerzo central 4–5/10",
+        "previous": "24/11: 35 min / 3,64 km · media real 6,24 km/h · velocidad predominante 6–7 km/h · inclinación predominante 5 % · pico 8 % durante 5 min · esfuerzo 6/10 · rodillas 0/10 · fatiga piernas ninguna.",
+        "target": "Resistencia cardiovascular · 35 minutos · esfuerzo global 5–6/10",
         "steps": [
-          "Min 0–5: 5–5,5 km/h · 0–1 %.",
-          "Min 5–30: 5,3–5,5 km/h · 4–5 %.",
-          "Min 30–35: 5 km/h · 0 %."
+          "Min 0–5: 5,5–6 km/h · 0–3 %.",
+          "Min 5–15: 6–6,5 km/h · 6 %.",
+          "Min 15–20: 6–6,5 km/h · hasta 8 %.",
+          "Min 20–30: 6–6,5 km/h · 6 %.",
+          "Min 30–35: 5,5–6 km/h · 0–2 %."
         ],
-        "note": "No aumentar velocidad e inclinación simultáneamente.",
-        "section": "BLOQUE 1 — CINTA"
+        "note": "No combinar 7 km/h con 8 %. Si el esfuerzo supera 6–7/10, reducir velocidad o inclinación. Sin agarrarse a la cinta para compensar la inclinación.",
+        "section": "BLOQUE 1 — CINTA",
+        "effortLabel": "Esfuerzo global",
+        "programmedLabel": "Velocidad predominante",
+        "inclineLabel": "Inclinación predominante",
+        "metrics": [
+          {
+            "key": "tue_tread_max_speed",
+            "label": "Velocidad máxima",
+            "unit": "km/h"
+          },
+          {
+            "key": "tue_tread_max_incline",
+            "label": "Inclinación máxima",
+            "unit": "%"
+          },
+          {
+            "key": "tue_tread_minutes8",
+            "label": "Minutos al 8 %",
+            "unit": "min",
+            "max": 35
+          }
+        ]
       },
       "cardioFirst": true
     },
     {
       "id": "wed",
       "tab": "Mié · B",
-      "title": "MIÉRCOLES 25 — FUERZA B · GIMNASIO",
+      "title": "MIÉRCOLES 2 — FUERZA B · GIMNASIO",
       "session": "FUERZA B",
       "type": "strength",
       "warm": "<ol class=\"steps\"><li>5–7 min suaves.</li><li>Movilidad y aproximaciones.</li><li>Comprobar rodillas antes de comenzar.</li></ol>",
@@ -177,7 +201,7 @@
           "SUPERSERIE 1 — CADENA POSTERIOR",
           "1A. Peso muerto rumano · Mancuernas",
           "3 series",
-          "18/11: 10 kg × 12 / 12,5 kg × 12 / 12,5 kg × 12 · RIR 3",
+          "25/11: 10 kg × 12 / 12,5 kg × 12 / 12,5 kg × 12 · RIR 3",
           "10 kg × 12 / 12,5 kg × 12 / 12,5 kg × 12",
           "weight",
           3,
@@ -188,7 +212,7 @@
           "SUPERSERIE 1 — CADENA POSTERIOR",
           "1B. Curl femoral · Máquina",
           "3 series",
-          "18/11: 30 kg × 12 / 35 kg × 12 / 35 kg × 12 · RIR 3",
+          "25/11: 30 kg × 12 / 35 kg × 12 / 35 kg × 12 · RIR 3",
           "30 kg × 12 / 35 kg × 12 / 35 kg × 12",
           "weight",
           3,
@@ -199,19 +223,19 @@
           "BLOQUE 2 — CUÁDRICEPS + GEMELOS",
           "2A. Prensa · Máquina",
           "2 series",
-          "18/11: 40 kg × 12 / 40 kg × 12 · RIR 3 · rodilla durante y después 0/10",
-          "40 kg × 12 / 40 kg × 12",
+          "25/11: 40 kg × 12 / 50 kg × 12 · RIR 3 · rodilla durante y después 0/10. Sin molestias posteriores al caminar o subir/bajar escaleras.",
+          "40 kg × 12 / 50 kg × 12",
           "weight",
           2,
           "wed_press",
-          "Mantener carga y recorrido cómodo. No forzar profundidad ni molestias."
+          "No superar 50 kg. Mantener recorrido cómodo. Si aparece molestia, reducir o suspender."
         ],
         [
           "BLOQUE 2 — CUÁDRICEPS + GEMELOS",
           "2B. Extensión cuádriceps · Máquina",
           "3 series programadas",
-          "18/11: 30 kg × 12 / 30 kg × 12 / 30 kg × 15 · RIR 4+ · rodilla 0/10",
-          "30 kg × 12 / 30 kg × 12 / 30 kg × 15",
+          "25/11: 30 kg × 12 / 35 kg × 12 / 40 kg × 13 · RIR 3 · rodilla 0/10",
+          "30 kg × 12 / 35 kg × 12 / 40 kg × 12–13",
           "weight",
           3,
           "wed_quad",
@@ -221,8 +245,8 @@
           "BLOQUE 2 — CUÁDRICEPS + GEMELOS",
           "2C. Gemelos · Máquina",
           "3 series",
-          "18/11: 10 kg × 14 / 15 kg × 14 / 15 kg × 14 · RIR 3",
-          "10 kg × 15 / 15 kg × 14 / 15 kg × 14–15",
+          "25/11: 10 kg × 15 / 15 kg × 12 / 20 kg × 12 · RIR 2",
+          "10 kg × 15 / 15 kg × 12–14 / 20 kg × 12",
           "weight",
           3,
           "wed_calf",
@@ -232,7 +256,7 @@
           "SUPERSERIE 3 — GLÚTEOS",
           "3A. Hip thrust · Máquina",
           "3 series",
-          "18/11: 10 kg × 12 / 10 kg × 12 / 12,5 kg × 12 · RIR 2",
+          "25/11: 10 kg × 12 / 10 kg × 12 / 12,5 kg × 12 · RIR 3",
           "10 kg × 12 / 10 kg × 12 / 12,5 kg × 12",
           "weight",
           3,
@@ -243,7 +267,7 @@
           "SUPERSERIE 3 — GLÚTEOS",
           "3B. Abductores · Máquina",
           "3 series",
-          "18/11: 35 kg × 12 / 40 kg × 12 / 40 kg × 12 · RIR 2",
+          "25/11: 35 kg × 12 / 40 kg × 12 / 40 kg × 12 · RIR 3",
           "35 kg × 12 / 40 kg × 12 / 40 kg × 12",
           "weight",
           3,
@@ -254,7 +278,7 @@
           "BLOQUE 4 — LUMBAR + CORE",
           "4A. Extensión lumbar · Banco",
           "2 series",
-          "18/11: peso corporal × 12 / × 15 · RIR 3",
+          "25/11: 12 / 15 reps · RIR 3",
           "12 / 15 reps",
           "body",
           2,
@@ -265,19 +289,25 @@
           "BLOQUE 4 — LUMBAR + CORE",
           "4B. Plancha lateral",
           "2 series · tiempo por lado",
-          "18/11: S1 35 s/lado / S2 35 s/lado · RIR 3 · hombro 0/10 · temblor mayor en brazo derecho",
-          "S1 30–35 s/lado / S2 30–35 s/lado",
+          "25/11: S1 35 s/lado / S2 40 s/lado · RIR 3 · hombro 0/10 · aprensión 0/10 · temblor presente, cada vez menor.",
+          "S1 35 s/lado / S2 40 s/lado",
           "side",
           2,
           "wed_side",
-          "Priorizar posición estable. No aumentar duración todavía. Terminar la serie si se pierde control."
+          "Priorizar estabilidad. No aumentar duración todavía."
+        ]
+      ],
+      "preTexts": [
+        [
+          "wed_cardio_fatigue",
+          "Fatiga de piernas tras cardio"
         ]
       ]
     },
     {
       "id": "thu",
       "tab": "Jue · Cardio B",
-      "title": "JUEVES 26 — CARDIO B · BICICLETA",
+      "title": "JUEVES 3 — CARDIO B · BICICLETA",
       "session": "CARDIO B",
       "type": "strength",
       "ex": [],
@@ -285,14 +315,14 @@
         "id": "thu_bike",
         "name": "Bicicleta estática · Cardio B",
         "type": "bike",
-        "previous": "Sin registro reciente confirmado",
+        "previous": "No realizada el 26/11. Sin registro reciente confirmado de bicicleta.",
         "target": "Capacidad cardiovascular · 35 minutos",
         "steps": [
           "Calentamiento: 7 min suaves · RPE 2–3/10.",
           "Intervalos: 5 rondas de 2 min a RPE 6/10 + 2 min a RPE 3/10. Total: 20 min.",
           "Vuelta a la calma: 8 min suaves · RPE 2–3/10."
         ],
-        "note": "Sin esprints. Resistencia que permita pedalear de manera fluida y controlada. Si aparece fatiga excesiva, reducir intensidad de los intervalos. No forzar para completar el objetivo.",
+        "note": "No realizar esprints. Pedaleo fluido y controlado. Si la bicicleta provoca fatiga excesiva, reducir los intervalos exigentes y completar suavemente solo si es cómodo.",
         "effortLabel": "Esfuerzo global",
         "metrics": [
           {
@@ -309,10 +339,10 @@
     {
       "id": "fri",
       "tab": "Vie · C",
-      "title": "VIERNES 27 — FUERZA C · GIMNASIO",
+      "title": "VIERNES 4 — FUERZA C · GIMNASIO",
       "session": "FUERZA C",
       "type": "strength",
-      "warm": "<ol class=\"steps\"><li>Movilidad escapular.</li><li>Aproximaciones de tirón y press.</li><li>Comprobar estabilidad de hombros.</li></ol>",
+      "warm": "<ol class=\"steps\"><li>5–7 min suaves.</li><li>Movilidad escapular.</li><li>Aproximaciones de tirón y press.</li><li>Comprobar estabilidad de hombros.</li></ol>",
       "ex": [
         [
           "BLOQUE 1 — ESPALDA + PECHO",
@@ -362,7 +392,7 @@
           "SUPERSERIE 2 — BRAZOS",
           "2A. Curl bíceps · Mancuernas",
           "3 series",
-          "Último registro disponible (13/11): 8 kg × 12 / 8 kg × 12 / 8 kg × 13 · RIR 3",
+          "Último registro disponible (13/11): 8 kg × 12 / 8 kg × 12 / 8 kg × 13 · RIR 3 · Referencia Fuerza A (23/11): 10 kg × 12 y 10 kg × 10.",
           "8 kg × 12 / 8 kg × 12 / 10 kg × 8–10",
           "weight",
           3,
@@ -373,7 +403,7 @@
           "SUPERSERIE 2 — BRAZOS",
           "2B. Tríceps · Polea",
           "2 series",
-          "Último registro disponible (13/11): 12,5 kg × 12 / 12,5 kg × 12 · RIR 3",
+          "Último registro disponible (13/11): 12,5 kg × 12 / 12,5 kg × 12 · RIR 3 · Referencia Fuerza A (23/11): 15 kg × 12, RIR 2.",
           "15 kg × 8–10 / 12,5 kg × 12",
           "weight",
           2,
@@ -382,14 +412,14 @@
         ],
         [
           "BLOQUE 3 — DELTOIDES POSTERIOR",
-          "Deltoides posterior · Reverse pec deck",
+          "Reverse pec deck · Máquina",
           "2 series · 12–15 reps",
-          "Sin resultado confirmado disponible",
-          "12–15 / 12–15 reps. Carga mínima cómoda. RIR 3–4.",
+          "Sin registro confirmado en máquina. Referencia: aperturas inversas con mancuernas 23/11, 4 kg × 10 × 2, sin molestias ni inestabilidad. Fue una prueba, no una sustitución.",
+          "12–15 / 12–15 reps. Elegir carga ligera y cómoda. RIR 3–4.",
           "weight",
           2,
           "fri_rear",
-          "Sustituye elevaciones laterales del viernes."
+          "Priorizar control escapular. No forzar amplitud."
         ],
         [
           "BLOQUE 4 — CONTROL ESCAPULAR",
@@ -402,7 +432,9 @@
           "fri_parallel",
           "Sin bajadas, fondos ni apoyo libre."
         ]
-      ]
+      ],
+      "notice": "Última Fuerza C registrada: 13/11. No realizada el 20/11 ni el 27/11. Los objetivos se mantienen sin incrementos adicionales.",
+      "note": "Wall Side Plank with Scapular Push: identificado como posible ejercicio de estabilidad, pendiente de valorar. No se incorpora todavía."
     }
   ],
   "fields": {
@@ -462,6 +494,12 @@
           "thu_bike_max_effort",
           "Esfuerzo máximo"
         ]
+      ],
+      "tue_tread": [
+        [
+          "tue_tread_max_effort",
+          "Esfuerzo máximo"
+        ]
       ]
     },
     "texts": {
@@ -509,6 +547,22 @@
       ],
       "tue_pallof": [
         [
+          "tue_pallof_color",
+          "Color de banda"
+        ],
+        [
+          "tue_pallof_thickness",
+          "Grosor"
+        ],
+        [
+          "tue_pallof_anchor",
+          "Distancia al anclaje"
+        ],
+        [
+          "tue_pallof_tension",
+          "Tensión aproximada"
+        ],
+        [
           "tue_pallof_control",
           "Control del tronco"
         ]
@@ -542,6 +596,22 @@
           "tue_tread_fatigue",
           "Fatiga de piernas"
         ]
+      ],
+      "wed_calf": [
+        [
+          "wed_calf_fatigue",
+          "Fatiga de gemelos"
+        ]
+      ],
+      "thu_bike": [
+        [
+          "thu_bike_cadence",
+          "Cadencia (si disponible)"
+        ],
+        [
+          "thu_bike_fatigue",
+          "Fatiga de piernas"
+        ]
       ]
     },
     "optionalSets": {}
@@ -572,29 +642,33 @@
     "texts": [
       [
         "weekly_knee",
-        "Rodilla 24 h después de Fuerza B"
+        "Respuesta rodilla tras prensa de 50 kg"
+      ],
+      [
+        "weekly_tuesday",
+        "Recuperación tras cardio de martes"
+      ],
+      [
+        "weekly_bike",
+        "Tolerancia a bicicleta de 35 min"
       ],
       [
         "weekly_shoulders",
-        "Respuesta hombros a las cargas"
+        "Respuesta hombros a Fuerza C"
       ],
       [
         "weekly_control",
         "Control escapular / temblores"
       ],
       [
-        "weekly_pallof",
-        "Tolerancia al Pallof press"
-      ],
-      [
-        "weekly_rear",
-        "Tolerancia al reverse pec deck"
+        "weekly_energy",
+        "Energía y recuperación general"
       ],
       [
         "weekly_general",
-        "Sensaciones generales"
+        "Sensaciones de la semana"
       ]
     ]
   },
-  "resetMessage": "Esto borrará SOLO los datos de la semana 23–27 de noviembre. No crea una semana nueva. ¿Seguro?"
+  "resetMessage": "Esto borrará SOLO los datos de la semana 30 de noviembre–4 de diciembre. No crea una semana nueva. ¿Seguro?"
 }

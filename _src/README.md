@@ -19,6 +19,7 @@ node _qa/revision.cjs
 2. Misma semana: conservar `week.storageKey` y los identificadores de registro. Semana nueva: cambiar semana, títulos, mensaje de borrado y clave; no copiar resultados.
 3. Generar y comprobar el HTML. Ejecutar QA y publicar fuentes modificadas más `index.html` juntos.
 
-Cada ejercicio mantiene el formato existente: `[grupo, nombre, rango, anterior, objetivo, tipo, series, id, nota]`. Los tipos permitidos son weight, body, control, time, side y parallel. Los campos adicionales están en `fields.scales` y `fields.texts`; sus claves son los identificadores persistentes de registro. El generador valida estructura y duplicados; no decide ni modifica cargas o programación.
+Cada ejercicio mantiene el formato existente: `[grupo, nombre, rango, anterior, objetivo, tipo, series, id, nota]`. Los tipos permitidos son weight, band, body, control, time, side y parallel. Los campos adicionales están en `fields.scales` y `fields.texts`; sus claves son los identificadores persistentes de registro. El generador valida estructura y duplicados; no decide ni modifica cargas o programación.
 
 Las carpetas con `_` contienen fuentes y revisión; el resultado público sigue siendo el HTML de la raíz. Los registros de entrenamiento permanecen en el navegador.
+
