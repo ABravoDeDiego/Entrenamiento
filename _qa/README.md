@@ -195,3 +195,12 @@ Solicitud aprobada: un checkbox «Omitir ejercicio» por tarjeta, con comentario
 - C conserva objetivos y últimos registros del 13/11; notas de sesiones no realizadas y referencias de pruebas aisladas. Sin incorporar aperturas inversas con mancuernas ni Wall Side Plank. Cierre semanal actualizado.
 - Plantilla: etiquetas cardio configurables, notas/pre-registros por sesión y tipo band. Generador actualizado para admitir band.
 - QA: 36 PASS Chromium y 6 pruebas del generador; revisión visual de Pallof con banda. WebKit/Safari real no ejecutados.
+
+## V13 — Semana excepcional 7–13 diciembre de 2026
+
+- Miércoles 9 Fuerza 1, viernes 11 Fuerza 2 y domingo 13 cinta + Pallof. La distribución A/B/C habitual sigue disponible en el historial Git; esta excepción no modifica la plantilla.
+- Clave nueva `entreno_v13_semana_2026-12-07`; datos anteriores conservados en el navegador.
+- Cargas e historial cotejados con el plan proporcionado. Tirón a 40 kg, prensa máximo 50 kg, curl martillo añadido, plancha lateral con cuatro tiempos y campos separados de hombro/aprensión.
+- Solo cambia rutina.json y el HTML generado. Identificadores internos reutilizados dentro de la nueva clave; las etiquetas muestran los días efectivos.
+- QA específico: `node _qa/excepcional.cjs` (Playwright instalado; `QA_CHROMIUM_EXECUTABLE` opcional). 11 comprobaciones PASS Chromium móvil y 6 pruebas del generador. Incluye tres resúmenes, validación de vacíos, omisión/persistencia, media real de cinta, Pallof sin kg, cierre de tres sesiones, ausencia de errores y desbordamiento horizontal.
+- Revisión visual móvil de Fuerza 2. Safari/iPhone real no ejecutados. `_qa/revision.cjs` conserva la cobertura de la distribución habitual V12; para esta semana ejecutar la batería excepcional.
