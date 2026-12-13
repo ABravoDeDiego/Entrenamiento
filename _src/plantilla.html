@@ -91,14 +91,14 @@ function renderExercise(e){
  for(let i=1;i<=sets;i++){
   if(type==="side"){for(const [side,label] of [["right","derecha"],["left","izquierda"]])rows+=`<div class="label">S${i} ${side==="right"?"derecha":label}</div>${input(id+"_t"+i+"_"+side,"number","s")}`;continue}
   const label="S"+i+(optionalSet(id,i)?"*":"");
-  rows+=`<div class="row"><div class="sl">${label}</div>`+(type==="weight"?input(id+"_w"+i,"number","kg")+input(id+"_r"+i,"number",id==="tue_pallof"?"reps/lado":"reps"):["body","control","band"].includes(type)?`<div class="muted">${type==="control"?"Suave":type==="band"?"Banda":"Peso corporal"}</div>`+input(id+"_r"+i,"number",id==="tue_pallof"?"reps/lado":"reps"):`<div style="grid-column:2/4">${input(id+"_t"+i,"number","s")}${id==="wed_side"?"<span class=muted>por lado</span>":""}</div>`)+`</div>`;
+  rows+=`<div class="row"><div class="sl">${label}</div>`+(["weight","weighttime"].includes(type)?input(id+"_w"+i,"number","kg")+input(id+(type==="weighttime"?"_t":"_r")+i,"number",type==="weighttime"?"s":id==="tue_pallof"?"reps/lado":"reps"):["body","control","band"].includes(type)?`<div class="muted">${type==="control"?"Suave":type==="band"?"Banda":"Peso corporal"}</div>`+input(id+(type==="weighttime"?"_t":"_r")+i,"number",type==="weighttime"?"s":id==="tue_pallof"?"reps/lado":"reps"):`<div style="grid-column:2/4">${input(id+"_t"+i,"number","s")}${id==="wed_side"?"<span class=muted>por lado</span>":""}</div>`)+`</div>`;
  }
- return `<div class="card exercise" data-ex="${id}" data-type="${type}" data-sets="${sets}"><h3>${n}<span class="complete"></span></h3>${exerciseOmit(id)}<div class="meta">🎯 <b>Rango:</b> ${r}</div><div class="meta muted"><b>Anterior:</b> ${p}</div><div class="target">➡️ Objetivo sesión: ${t}</div>${note?`<div class="note">${note}</div>`:""}<div class="head"><div>Serie</div><div>${["time","side"].includes(type)?"Tiempo":type==="band"?"Banda":"Peso"}</div><div>${["time","side"].includes(type)?"":"Reps"}</div></div>${OPTIONAL_SETS[id]?`<div class="meta muted">* ${OPTIONAL_SETS[id].map(i=>"S"+i).join(", ")} condicional: dejar sus dos campos vacíos indica serie omitida. Si la empiezas, registra lo realizado.</div>`:""}${rows}${type==="control"?"":rir(id)}${exerciseScales(id).map(([key,label])=>`<div class="label">${label} /10</div>${scale(key)}`).join("")}${extraTexts(id)}<div class="label">Comentarios (opcional)</div>${comment(id+"_c")}</div>`;
+ return `<div class="card exercise" data-ex="${id}" data-type="${type}" data-sets="${sets}"><h3>${n}<span class="complete"></span></h3>${exerciseOmit(id)}<div class="meta">🎯 <b>Rango:</b> ${r}</div><div class="meta muted"><b>Anterior:</b> ${p}</div><div class="target">➡️ Objetivo sesión: ${t}</div>${note?`<div class="note">${note}</div>`:""}<div class="head"><div>Serie</div><div>${["time","side"].includes(type)?"Tiempo":type==="band"?"Banda":"Peso"}</div><div>${["time","side"].includes(type)?"":type==="weighttime"?"Segundos":"Reps"}</div></div>${OPTIONAL_SETS[id]?`<div class="meta muted">* ${OPTIONAL_SETS[id].map(i=>"S"+i).join(", ")} condicional: dejar sus dos campos vacíos indica serie omitida. Si la empiezas, registra lo realizado.</div>`:""}${rows}${type==="control"?"":type==="weighttime"?`<div class="label">RIR o esfuerzo</div>${comment(id+"_rir")}`:rir(id)}${exerciseScales(id).map(([key,label])=>`<div class="label">${label} /10</div>${scale(key)}`).join("")}${extraTexts(id)}<div class="label">Comentarios (opcional)</div>${comment(id+"_c")}</div>`;
 }
 
 function closing(day){
  const strength=DAYS.find(d=>d.id===day)?.type==="strength";
- return `<div class="section">CIERRE DE SESIÓN</div><div class="card closing" data-close="${day}">${metric(day+"_time","Tiempo total","min")}${strength?`<div class="label">Hombro /10</div>${scale(day+"_shoulder")}<div class="label">Rodilla derecha /10</div>${scale(day+"_knee_right")}<div class="label">Rodilla izquierda /10</div>${scale(day+"_knee_left")}<div class="label">Lumbar /10</div>${scale(day+"_lumbar")}<div class="label">Otras molestias</div>${comment(day+"_other")}`:""}<div class="two"><div>${metric(day+"_eb","Energía antes /10","")}</div><div>${metric(day+"_ea","Energía después /10","")}</div></div><div class="label">Sensaciones generales (obligatorio)</div>${comment(day+"_general")}</div>`;
+ return `<div class="section">CIERRE DE SESIÓN</div><div class="card closing" data-close="${day}">${metric(day+"_time","Tiempo total","min")}${strength?`<div class="label">Hombro /10</div>${scale(day+"_shoulder")}<div class="label">Rodilla derecha /10</div>${scale(day+"_knee_right")}<div class="label">Rodilla izquierda /10</div>${scale(day+"_knee_left")}<div class="label">Lumbar /10</div>${scale(day+"_lumbar")}${day==="fri"?`<div class="label">Antebrazo / muñeca</div>${comment(day+"_forearm_wrist")}`:""}<div class="label">Otras molestias</div>${comment(day+"_other")}`:""}<div class="two"><div>${metric(day+"_eb","Energía antes /10","")}</div><div>${metric(day+"_ea","Energía después /10","")}</div></div><div class="label">Sensaciones generales (obligatorio)</div>${comment(day+"_general")}</div>`;
 }
 
 function strengthDay(d){
@@ -172,12 +172,12 @@ function exMissing(card){
  }
  for(let i=1;i<=sets;i++){
   if(optionalSet(id,i)&&emptySet(id,type,i))continue;
-  if(type==="weight"&&val(id+"_w"+i)==="")m.push(`S${i} peso`);
+  if(["weight","weighttime"].includes(type)&&val(id+"_w"+i)==="")m.push(`S${i} peso`);
   if(["weight","body","control","band"].includes(type)&&val(id+"_r"+i)==="")m.push(`S${i} reps`);
-  if(type==="time"&&val(id+"_t"+i)==="")m.push(`S${i} tiempo`);
+  if(["time","weighttime"].includes(type)&&val(id+"_t"+i)==="")m.push(`S${i} tiempo`);
  }
  // Cero explícito permite registrar un ejercicio no realizado sin inventar RIR.
- const recorded=Array.from({length:sets},(_,i)=>val(id+(type==="time"?"_t":"_r")+(i+1))).filter(x=>x!=="");const zero=recorded.length>0&&recorded.every(x=>num(x)===0);
+ const recorded=Array.from({length:sets},(_,i)=>val(id+(["time","weighttime"].includes(type)?"_t":"_r")+(i+1))).filter(x=>x!=="");const zero=recorded.length>0&&recorded.every(x=>num(x)===0);
  if(type!=="control"&&val(id+"_rir")===""&&!zero)m.push("RIR");
  exerciseScales(id).forEach(([key,label])=>{if(val(key)==="")m.push(label.toLowerCase())});return m;
 }
@@ -230,8 +230,8 @@ function summaryStrength(d){
   if(type==="parallel")s+=`\n- ${n}: ${val(id+"_fam_time")} s · pies apoyados, carga mínima\n  Sin bajadas, fondos ni apoyo libre.\n  Molestias hombro: ${val(id+"_shoulder")}/10\n  Aprensión: ${val(id+"_apprehension")}/10\n`;
   else{const a=[];for(let i=1;i<=sets;i++){
    if(type==="side")a.push(`S${i} derecha: ${val(id+"_t"+i+"_right")} s · izquierda: ${val(id+"_t"+i+"_left")} s`);
-   else a.push(type==="weight"?`S${i}: ${fmtNum(val(id+"_w"+i))} kg × ${val(id+"_r"+i)} ${id==="tue_pallof"?"reps/lado":"reps"}`:["body","control","band"].includes(type)?`S${i}: ${val(id+"_r"+i)} ${id==="tue_pallof"?"reps/lado":"reps"}`:`S${i}: ${val(id+"_t"+i)} s`);
-  }s+=`\n- ${n}: ${a.join(" / ")}\n`;if(type!=="control")s+=`  RIR: ${val(id+"_rir")===""?"No realizado":val(id+"_rir")}\n`;exerciseScales(id).forEach(([k,l])=>s+=`  ${l}: ${val(k)}/10\n`)}
+   else a.push(type==="weighttime"?`S${i}: ${fmtNum(val(id+"_w"+i))} kg × ${val(id+"_t"+i)} s`:type==="weight"?`S${i}: ${fmtNum(val(id+"_w"+i))} kg × ${val(id+"_r"+i)} ${id==="tue_pallof"?"reps/lado":"reps"}`:["body","control","band"].includes(type)?`S${i}: ${val(id+"_r"+i)} ${id==="tue_pallof"?"reps/lado":"reps"}`:`S${i}: ${val(id+"_t"+i)} s`);
+  }s+=`\n- ${n}: ${a.join(" / ")}\n`;if(type!=="control")s+=`  ${type==="weighttime"?"RIR o esfuerzo":"RIR"}: ${val(id+"_rir")===""?"No realizado":val(id+"_rir")}\n`;exerciseScales(id).forEach(([k,l])=>s+=`  ${l}: ${val(k)}/10\n`)}
   exerciseTexts(id).forEach(([k,l])=>{if(val(k))s+=`  ${l}: ${val(k)}\n`});if(val(id+"_c"))s+=`  Comentarios: ${val(id+"_c")}\n`;
  }
  if(d.cardio&&!d.cardioFirst)s+=summaryCardioBlock(d.cardio);return s+(d.note?"\nNOTA: "+d.note+"\n":"")+closingSummary(d.id);
@@ -248,7 +248,7 @@ function summarySleep(){
  s+=`\nObjetivo habitual: 7–7,5 h`; if(val("sleep_notes"))s+=`\nSensaciones de recuperación: ${val("sleep_notes")}`;
  return s;
 }
-function closingSummary(k){const strength=DAYS.find(d=>d.id===k)?.type==="strength";return `\nCIERRE DE SESIÓN\nTiempo total: ${val(k+"_time")} min\n`+(strength?`\nMolestias\nHombro: ${val(k+"_shoulder")}/10\nRodilla derecha: ${val(k+"_knee_right")}/10\nRodilla izquierda: ${val(k+"_knee_left")}/10\nLumbar: ${val(k+"_lumbar")}/10\nOtras molestias: ${val(k+"_other")||"—"}\n`:"")+`\nEnergía antes: ${val(k+"_eb")}/10\nEnergía después: ${val(k+"_ea")}/10\nSensaciones: ${val(k+"_general")}`;}
+function closingSummary(k){const strength=DAYS.find(d=>d.id===k)?.type==="strength";return `\nCIERRE DE SESIÓN\nTiempo total: ${val(k+"_time")} min\n`+(strength?`\nMolestias\nHombro: ${val(k+"_shoulder")}/10\nRodilla derecha: ${val(k+"_knee_right")}/10\nRodilla izquierda: ${val(k+"_knee_left")}/10\nLumbar: ${val(k+"_lumbar")}/10\n${k==="fri"?"Antebrazo / muñeca: "+(val(k+"_forearm_wrist")||"—")+"\n":""}Otras molestias: ${val(k+"_other")||"—"}\n`:"")+`\nEnergía antes: ${val(k+"_eb")}/10\nEnergía después: ${val(k+"_ea")}/10\nSensaciones: ${val(k+"_general")}`;}
 
 $("#gen").onclick=()=>{
  const id=state._active||"mon",st=$("#status");

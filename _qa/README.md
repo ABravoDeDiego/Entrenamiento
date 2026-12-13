@@ -204,3 +204,11 @@ Solicitud aprobada: un checkbox «Omitir ejercicio» por tarjeta, con comentario
 - Solo cambia rutina.json y el HTML generado. Identificadores internos reutilizados dentro de la nueva clave; las etiquetas muestran los días efectivos.
 - QA específico: `node _qa/excepcional.cjs` (Playwright instalado; `QA_CHROMIUM_EXECUTABLE` opcional). 11 comprobaciones PASS Chromium móvil y 6 pruebas del generador. Incluye tres resúmenes, validación de vacíos, omisión/persistencia, media real de cinta, Pallof sin kg, cierre de tres sesiones, ausencia de errores y desbordamiento horizontal.
 - Revisión visual móvil de Fuerza 2. Safari/iPhone real no ejecutados. `_qa/revision.cjs` conserva la cobertura de la distribución habitual V12; para esta semana ejecutar la batería excepcional.
+
+## V14 — Semana 14–18 diciembre de 2026
+
+- Vuelta a 3 fuerza + 2 cardio. Clave nueva `entreno_v14_semana_2026-12-14`, sin trasladar resultados anteriores.
+- Datos cotejados con la rutina suministrada: pruebas press 35 kg, bíceps 12,5 kg, tríceps 17,5 kg, extensión 45 kg y gemelos 25 kg, con sus condiciones. Los anteriores son registros aportados, no objetivos de semanas previas.
+- Nuevo tipo `weighttime` para farmer hold: kg por mancuerna y segundos por serie, RIR o esfuerzo en texto, validación, omisión y resumen. Campo antebrazo/muñeca en cierre de viernes. Se reutilizan estilos y componentes existentes.
+- Prueba actual: `node _qa/semana14.cjs` con Playwright y `QA_CHROMIUM_EXECUTABLE` cuando sea necesario. 16 PASS Chromium móvil + 6 pruebas del generador. Cinco resúmenes, persistencia/omisión, cierre semanal, campos por lado, Pallof y cálculo de velocidad; farmer hold valida segundos, omite sin comentario y exporta decimal en kg.
+- Revisión visual móvil de farmer hold. Safari/iPhone real no ejecutados. Baterías V12/V13 conservadas como referencia histórica, ejecutar la de V14 para esta programación.

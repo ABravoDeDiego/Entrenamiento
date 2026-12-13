@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPES = {"weight", "band", "body", "control", "time", "side", "parallel"}
+TYPES = {"weight", "weighttime", "band", "body", "control", "time", "side", "parallel"}
 
 
 def validate(data):
