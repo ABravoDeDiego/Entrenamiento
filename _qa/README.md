@@ -212,3 +212,10 @@ Solicitud aprobada: un checkbox «Omitir ejercicio» por tarjeta, con comentario
 - Nuevo tipo `weighttime` para farmer hold: kg por mancuerna y segundos por serie, RIR o esfuerzo en texto, validación, omisión y resumen. Campo antebrazo/muñeca en cierre de viernes. Se reutilizan estilos y componentes existentes.
 - Prueba actual: `node _qa/semana14.cjs` con Playwright y `QA_CHROMIUM_EXECUTABLE` cuando sea necesario. 16 PASS Chromium móvil + 6 pruebas del generador. Cinco resúmenes, persistencia/omisión, cierre semanal, campos por lado, Pallof y cálculo de velocidad; farmer hold valida segundos, omite sin comentario y exporta decimal en kg.
 - Revisión visual móvil de farmer hold. Safari/iPhone real no ejecutados. Baterías V12/V13 conservadas como referencia histórica, ejecutar la de V14 para esta programación.
+
+## V14.1 — Excepción Fuerza C, 18 diciembre
+
+- Añadida superserie de extensión cuádriceps, curl femoral y gemelos: dos rondas y dos series de cada ejercicio. Insertada antes de brazos.
+- Referencia de carga: las dos primeras series de Fuerza B (30/40 kg, 30/35 kg y 15/20 kg respectivamente); no se trasladan las terceras series de prueba.
+- Resto de ejercicios de C y otras sesiones sin cambios, comprobados por comparación con V14. Misma clave semanal e identificadores previos para conservar registros. Nuevos identificadores propios para las tres tarjetas.
+- Generación comprobada y 16 pruebas Chromium móvil PASS. Safari/iPhone real no ejecutados.

@@ -3,7 +3,7 @@
   "week": {
     "title": "Entrenamiento · Semana 14–18 diciembre 2026",
     "heading": "SEMANA 14–18 DICIEMBRE 2026",
-    "subtitle": "V14 · fuerza funcional + resistencia cardiovascular · progresión controlada · 3 fuerza + 2 cardio",
+    "subtitle": "V14.1 · fuerza funcional + resistencia cardiovascular · progresión controlada · 3 fuerza + 2 cardio",
     "storageKey": "entreno_v14_semana_2026-12-14"
   },
   "rules": [
@@ -370,6 +370,39 @@
           ""
         ],
         [
+          "SUPERSERIE EXCEPCIONAL — PIERNAS · 2 RONDAS",
+          "Extensión cuádriceps · Máquina",
+          "2 series",
+          "09/12: 30 kg × 12 / 40 kg × 12 · RIR 4 · rodillas 0/10",
+          "30 kg × 12 / 40 kg × 12",
+          "weight",
+          2,
+          "fri_quad",
+          "Solo esta semana. Realizar los tres ejercicios consecutivamente y descansar 90–120 s al finalizar cada ronda. Referencia de carga: las dos primeras series programadas en Fuerza B. Reducir u omitir si aparecen molestias."
+        ],
+        [
+          "SUPERSERIE EXCEPCIONAL — PIERNAS · 2 RONDAS",
+          "Curl femoral (bíceps femoral) · Máquina",
+          "2 series",
+          "09/12: 30 kg × 12 / 35 kg × 12 · RIR 4+",
+          "30 kg × 12 / 35 kg × 12",
+          "weight",
+          2,
+          "fri_curl",
+          "Solo esta semana. Realizar los tres ejercicios consecutivamente y descansar 90–120 s al finalizar cada ronda. Referencia de carga: las dos primeras series programadas en Fuerza B. Reducir u omitir si aparecen molestias."
+        ],
+        [
+          "SUPERSERIE EXCEPCIONAL — PIERNAS · 2 RONDAS",
+          "Gemelos · Máquina",
+          "2 series",
+          "02/12: 10 kg × 15 / 15 kg × 15 / 20 kg × 13 · RIR 3. En casa 11/12: 20 / 20 / 20 sin carga externa.",
+          "15 kg × 15 / 20 kg × 12–15",
+          "weight",
+          2,
+          "fri_calf",
+          "Solo esta semana. Realizar los tres ejercicios consecutivamente y descansar 90–120 s al finalizar cada ronda. Referencia de carga: las dos primeras series programadas en Fuerza B. Reducir u omitir si aparecen molestias."
+        ],
+        [
           "SUPERSERIE 3 — BRAZOS",
           "3A. Curl martillo · Mancuernas",
           "3 series",
@@ -505,6 +538,12 @@
         [
           "fri_rear_shoulder",
           "Hombro"
+        ]
+      ],
+      "fri_quad": [
+        [
+          "fri_quad_knee",
+          "Rodilla durante"
         ]
       ]
     },
