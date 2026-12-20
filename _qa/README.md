@@ -219,3 +219,11 @@ Solicitud aprobada: un checkbox «Omitir ejercicio» por tarjeta, con comentario
 - Referencia de carga: las dos primeras series de Fuerza B (30/40 kg, 30/35 kg y 15/20 kg respectivamente); no se trasladan las terceras series de prueba.
 - Resto de ejercicios de C y otras sesiones sin cambios, comprobados por comparación con V14. Misma clave semanal e identificadores previos para conservar registros. Nuevos identificadores propios para las tres tarjetas.
 - Generación comprobada y 16 pruebas Chromium móvil PASS. Safari/iPhone real no ejecutados.
+
+## V15 — Semana 21–27 diciembre de 2026
+
+- Dos sesiones Full Body sin asignación a días fijos, más Sueño y Cierre semanal. Programación, superseries, anteriores y objetivos cotejados con el texto aportado.
+- Clave nueva `entreno_v15_semana_2026-12-21`; registros anteriores conservados. Datos de semana nueva vacíos. Sin cardio ni ejercicios adicionales de V14.
+- Solo cambian datos y HTML generado; plantilla estable. Full Body 2 usa el cierre con antebrazo/muñeca ya existente. Observaciones libres donde no se especifica escala; cierre mantiene escalas 0–10.
+- Batería actual: `node _qa/semana21.cjs` con Playwright y `QA_CHROMIUM_EXECUTABLE` cuando proceda. 10 PASS Chromium móvil: pestañas/series, vacíos, dos resúmenes, omisión y persistencia, cuatro tiempos por lado, farmer hold con kg y segundos, cierre semanal, ausencia de errores y desbordamiento horizontal.
+- Generación comprobada. Revisión visual móvil de extensión de cuádriceps. Safari/iPhone real no ejecutados.
